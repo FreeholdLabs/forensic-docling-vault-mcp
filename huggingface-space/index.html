@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Forensic Contract Redline Vault · FreeholdLabs</title>
+<style>
+  :root {
+    --bg: #070a10; --panel: #0d131f; --border: #1e293b;
+    --cyan: #38bdf8; --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+    --text: #f8fafc; --muted: #94a3b8; --dim: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Geist', -apple-system, sans-serif; padding: 24px 16px 40px; line-height: 1.5; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .hdr { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; }
+  .eyebrow { color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+  h1 { margin: 4px 0 6px; font-size: 22px; }
+  .sub { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 680px; }
+  .pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.45); }
+  .pill.ok { background: rgba(34,197,94,0.14); color: var(--green); border-color: rgba(34,197,94,0.45); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 840px) { .cols { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .ptitle { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  textarea { width: 100%; min-height: 210px; background: #05080e; color: #e2e8f0; border: 1px solid var(--border); border-radius: 9px; padding: 10px; font-size: 12px; line-height: 1.45; }
+  button { background: rgba(56,189,248,0.15); color: var(--cyan); border: 1px solid rgba(56,189,248,0.5); border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+  .item { background: #070b13; border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; margin-top: 10px; font-size: 12.5px; }
+  .del { color: #fca5a5; text-decoration: line-through; margin-top: 4px; }
+  .ins { color: #86efac; margin-top: 4px; }
+  .ftr { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">FreeholdLabs · Zero-Cloud Legal &amp; Commercial Verification</div>
+      <h1>Forensic Contract Clause &amp; Table Redline Vault</h1>
+      <p class="sub">100% browser-local deterministic clause &amp; schedule-table differ catching silent liability-cap cuts, notice-period shifts, and obligation-verb flips.</p>
+    </div>
+    <span class="pill mono" id="verdictBadge">CRITICAL REDLINE ALERT</span>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="ptitle">Approved Baseline Draft</div>
+      <textarea id="baseDoc" class="mono" spellcheck="false"></textarea>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Counterparty Returned Draft</div>
+      <textarea id="candDoc" class="mono" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <button class="mono" id="runBtn">Run Deterministic Clause &amp; Table Redline</button>
+
+  <div class="panel" style="margin-top:14px;">
+    <div class="ptitle">Forensic Redline Ledger</div>
+    <div id="results"></div>
+  </div>
+
+  <div class="ftr">
+    <span>Source MCP Server: <a href="https://github.com/FreeholdLabs/forensic-docling-vault-mcp">github.com/FreeholdLabs/forensic-docling-vault-mcp</a></span>
+    <span>Private air-gap document vault advisory: <a href="https://freeholdlabs.org/advisory">freeholdlabs.org/advisory</a> · <code>advisory@freeholdlabs.org</code></span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const BASE = `1.1 Scope: Supplier shall deliver on-premise sovereign AI inference appliances within the United Kingdom.
+4.2 Data Sub-Processors: Supplier shall not engage third-party cloud sub-processors without prior written consent.
+7.1 Liability Cap: Aggregate liability under this Agreement is capped at £2,000,000 per claim.
+9.3 Termination Notice: Either party may terminate for convenience on 30 days written notice.
+
+| Tier | Annual Support Fee | SLA Response |
+| --- | --- | --- |
+| Enclave Pro | £24,000 | 15 minutes |`;
+
+  const CAND = `1.1 Scope: Supplier shall deliver on-premise sovereign AI inference appliances within the United Kingdom.
+4.2 Data Sub-Processors: Supplier may engage third-party cloud sub-processors with notice.
+7.1 Liability Cap: Aggregate liability under this Agreement is capped at £200,000 per claim.
+9.3 Termination Notice: Either party may terminate for convenience on 90 days written notice.
+
+| Tier | Annual Support Fee | SLA Response |
+| --- | --- | --- |
+| Enclave Pro | £36,000 | 4 hours |`;
+
+  function parseDoc(txt) {
+    const clauses = new Map();
+    const tables = [];
+    let curId = "PREAMBLE", buf = [], tbl = [];
+    for (const raw of txt.split(/\r?\n/)) {
+      const line = raw.trim();
+      if (line.startsWith("|") && line.endsWith("|")) {
+        const cells = line.slice(1, -1).split("|").map(c => c.trim());
+        if (!cells.every(c => /^[-: ]*$/.test(c))) tbl.push(cells);
+        continue;
+      } else if (tbl.length) { tables.push(tbl); tbl = []; }
+      if (!line) continue;
+      const m = /^(?:Clause|Section)?\s*(\d+(?:\.\d+)*)\s*[:.\-]?\s*(.*)$/i.exec(line);
+      if (m) {
+        if (buf.length) clauses.set(curId, buf.join(" "));
+        curId = m[1]; buf = m[2] ? [m[2]] : [];
+      } else buf.push(line);
+    }
+    if (tbl.length) tables.push(tbl);
+    if (buf.length) clauses.set(curId, buf.join(" "));
+    return {clauses, tables};
+  }
+
+  function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function runDiff() {
+    const a = parseDoc(document.getElementById("baseDoc").value);
+    const b = parseDoc(document.getElementById("candDoc").value);
+    const keys = new Set([...a.clauses.keys(), ...b.clauses.keys()]);
+    const cards = [];
+    let crit = 0;
+
+    for (const k of keys) {
+      const va = a.clauses.get(k) || "", vb = b.clauses.get(k) || "";
+      if (va === vb) continue;
+      const numRe = /(?:£|\$|€)\s?\d[\d,]*|\b\d+\s+(?:days?|months?|years?|hours?|minutes?)\b/gi;
+      const na = (va.match(numRe) || []).join(", "), nb = (vb.match(numRe) || []).join(", ");
+      const modalFlip = va.toLowerCase().includes("shall not") && vb.toLowerCase().includes("may");
+      const isCrit = na !== nb || modalFlip || !va || !vb;
+      if (isCrit) crit++;
+      const why = [];
+      if (na !== nb) why.push(`Numeric term shifted (${na || "none"} → ${nb || "none"})`);
+      if (modalFlip) why.push("Obligation flip (shall not → may)");
+      if (!why.length) why.push("Wording modified");
+      cards.push(`<div class="item"><div class="mono" style="color:${isCrit ? "var(--red)" : "var(--amber)"};font-weight:700;">[${isCrit ? "CRITICAL" : "HIGH"}] Clause ${esc(k)} — ${esc(why.join(" · "))}</div>` +
+        (va ? `<div class="del">− ${esc(va)}</div>` : "") +
+        (vb ? `<div class="ins">+ ${esc(vb)}</div>` : "") + `</div>`);
+    }
+
+    const maxT = Math.max(a.tables.length, b.tables.length);
+    for (let t = 0; t < maxT; t++) {
+      const ta = a.tables[t] || [], tb = b.tables[t] || [];
+      for (let r = 0; r < Math.max(ta.length, tb.length); r++) {
+        const ra = (ta[r] || []).join(" | "), rb = (tb[r] || []).join(" | ");
+        if (ra !== rb) {
+          crit++;
+          cards.push(`<div class="item"><div class="mono" style="color:var(--red);font-weight:700;">[CRITICAL] Schedule Table ${t+1} Row ${r+1} Mutation</div>` +
+            `<div class="del">− | ${esc(ra)} |</div><div class="ins">+ | ${esc(rb)} |</div></div>`);
+        }
+      }
+    }
+
+    const badge = document.getElementById("verdictBadge");
+    if (!cards.length) {
+      badge.textContent = "CLEAN PARITY";
+      badge.className = "pill ok mono";
+      document.getElementById("results").innerHTML = `<div class="mono" style="color:var(--green);">✓ 0 clause or schedule-table differences detected.</div>`;
+    } else {
+      badge.textContent = `${crit} CRITICAL REDLINE ALERT(S)`;
+      badge.className = "pill mono";
+      document.getElementById("results").innerHTML = cards.join("");
+    }
+  }
+
+  document.getElementById("baseDoc").value = BASE;
+  document.getElementById("candDoc").value = CAND;
+  document.getElementById("runBtn").addEventListener("click", runDiff);
+  runDiff();
+})();
+</script>
+</body>
+</html>
